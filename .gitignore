@@ -1,12 +1,15 @@
-# 依赖
+# 渚濊禆
 node_modules/
 
-# 日志与临时文件
+# 鏃ュ織涓庝复鏃舵枃浠?
 *.log
 *.tmp
 
-# 专用 Chrome 配置目录（含登录 cookie，绝不能提交）
+# 涓撶敤 Chrome 閰嶇疆鐩綍锛堝惈鐧诲綍 cookie锛岀粷涓嶈兘鎻愪氦锛?
 chrome-profile/
 
-# 调试脚本与历史版本
+# 璋冭瘯鑴氭湰涓庡巻鍙茬増鏈?
 dev/
+
+# 本地推送辅助脚本（含个人仓库地址）
+push-to-github.bat

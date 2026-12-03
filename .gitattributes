@@ -1,0 +1,9 @@
+* text=auto
+
+# Windows 批处理必须是 CRLF，否则 cmd.exe 会静默失败
+*.bat text eol=crlf
+
+# 其余统一 LF
+*.js   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf

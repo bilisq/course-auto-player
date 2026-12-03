@@ -1,0 +1,12 @@
+# 依赖
+node_modules/
+
+# 日志与临时文件
+*.log
+*.tmp
+
+# 专用 Chrome 配置目录（含登录 cookie，绝不能提交）
+chrome-profile/
+
+# 调试脚本与历史版本
+dev/

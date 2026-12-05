@@ -7,6 +7,8 @@ if "%CAP_PORT%"=="" set "CAP_PORT=9222"
 set "CAP_PORT=%CAP_PORT%"
 rem Max lessons per run (raise this if the course has more)
 set "CAP_MAX=200"
+rem Wait after playback ends, so the platform can sync progress (ms)
+set "CAP_SETTLE=3000"
 cd /d "%~dp0"
 
 echo ==========================================

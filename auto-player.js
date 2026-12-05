@@ -18,12 +18,18 @@ const CFG = {
   switchTries: 3,
   minVideoArea: 30000,   // 视频元素至少这么大才算"正片"，过滤广告小窗
   minVideoDuration: 60,  // 至少这么长才算课程视频（秒）
+  settleMs: 3000,        // 播放结束后停留多久再切页，留给平台同步进度
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // 本轮最多处理多少节（可用 CAP_MAX 环境变量或命令行参数覆盖）
 if (Number(process.env.CAP_MAX) > 0) CFG.maxLessons = Number(process.env.CAP_MAX);
+
+// 播完后停留多久（毫秒），可用 CAP_SETTLE 覆盖；设 0 关闭
+if (process.env.CAP_SETTLE !== undefined && !Number.isNaN(Number(process.env.CAP_SETTLE))) {
+  CFG.settleMs = Math.max(0, Number(process.env.CAP_SETTLE));
+}
 
 const TYPE_NAMES = { video: '视频', ppt: '翻页课件', single: '单图课件', unsupported: '不支持预览', unknown: '未识别' };
 
@@ -389,6 +395,13 @@ async function run() {
     }
 
     if (st.kind !== 'unsupported' && st.kind !== 'unknown') skipStreak = 0;
+
+    // 播完/翻完不要立刻跳走：平台是异步上报进度的，页面一卸载最后一次上报可能发不出去，
+    // 结果就是进度卡在 99%。停留几秒让请求走完。
+    if ((st.kind === 'video' || st.kind === 'ppt') && CFG.settleMs > 0) {
+      log(`  停留 ${(CFG.settleMs / 1000).toFixed(1)} 秒，等平台同步进度…`);
+      await sleep(CFG.settleMs);
+    }
 
     if (!st.hasNextLesson) { log('没有「下一个课件」，视为最后一节，结束'); break; }
     log('  切换下一节…');
